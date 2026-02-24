@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pricing Cards</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f6f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .pricing {
+      display: flex;
+      gap: 25px;
+    }
+
+    .card {
+      width: 260px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    /* Highlight Middle Card */
+    .card.best {
+      border: 3px solid #007BFF;
+      transform: scale(1.05);
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 32px;
+      color: #007BFF;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card ul li {
+      margin: 8px 0;
+      color: #555;
+    }
+
+    /* Hover Effect */
+    .card:hover {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="pricing">
+    <div class="card">
+      <h2>Basic</h2>
+      <div class="price">₹199</div>
+      <ul>
+        <li>1 User</li>
+        <li>5 Projects</li>
+        <li>Email Support</li>
+      </ul>
+    </div>
+
+    <div class="card best">
+      <h2>Pro</h2>
+      <div class="price">₹499</div>
+      <ul>
+        <li>5 Users</li>
+        <li>Unlimited Projects</li>
+        <li>Priority Support</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Enterprise</h2>
+      <div class="price">₹999</div>
+      <ul>
+        <li>Unlimited Users</li>
+        <li>Unlimited Projects</li>
+        <li>24/7 Support</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

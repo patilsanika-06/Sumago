@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Button States</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f7f6f6;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      padding: 14px 35px;
+      font-size: 18px;
+      background-color: #28a745;
+      color: rgb(210, 31, 31);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    /* Hover State */
+    button:hover {
+      background-color: #a3e1b0;
+    }
+
+    /* Active State (Click Effect) */
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* Focus State (Keyboard / Tab) */
+    button:focus {
+      border-color: #ed5919;
+      box-shadow: 0 0 0 3px rgba(21, 87, 36, 0.3);
+    }
+  </style>
+
+</head>
+<body>
+
+  <button>Submit</button>
+
+</body>
+</html>

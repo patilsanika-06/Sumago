@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PearlAura – Luxury Pearl Jewellery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff5f8, #fde7f3, #fff);
+      color: #4a1d2f;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 50px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-text h1 {
+
+      font-size: 26px;
+      color: #9d174d;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-size: 12px;
+      color: #b45309;
+      letter-spacing: 1px;
+    }
+
+    .logo-mark {
+      position: relative;
+      width: 46px;
+      height: 46px;
+    }
+
+    .shell {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50% 50% 40% 40%;
+      background: linear-gradient(145deg, #fde2e4, #f9a8d4);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .pearl-core {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #fdf2f8, #f472b6);
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .logo span {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff, #fbcfe8, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9d174d;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #52525b;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #ec4899;
+      transition: 0.4s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .search-cart {
+      display: flex;
+      gap: 15px;
+    }
+
+    .search-cart input {
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #fbcfe8;
+      outline: none;
+    }
+
+    .cart {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+
+    .hero {
+      height: 90vh;
+      background:
+        linear-gradient(rgba(255, 245, 250, 0.65), rgba(255, 245, 250, 0.9)),
+        url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      color: #9d174d;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    .about {
+      padding: 90px 80px;
+    }
+
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+
+    .about-text h2 {
+      color: #9d174d;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .about h2 {
+      color: #9d174d;
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+
+
+    .cards {
+      padding: 80px 60px;
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      transition: 0.5s;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      color: #9d174d;
+    }
+
+    .price {
+      color: #b45309;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    .card button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #ec4899, #f472b6);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      transform: scale(1.08);
+    }
+
+
+    .contact {
+      padding: 80px;
+      background: #fff1f2;
+      text-align: center;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #fbcfe8;
+    }
+
+    footer {
+      background: #9d174d;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+
+    .payment {
+      padding: 80px;
+      text-align: center;
+    }
+
+    .payment button {
+      padding: 14px 40px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #ec4899, #f472b6);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .payment button:hover {
+      transform: scale(1.08);
+    }
+
+    .payment-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .payment-card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+      animation: pop 0.6s ease;
+    }
+
+    .payment-card h3 {
+      color: #16a34a;
+      margin-bottom: 10px;
+    }
+
+    .payment-card button {
+      margin-top: 15px;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #ec4899;
+      color: white;
+      cursor: pointer;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="shell"></div>
+        <div class="pearl-core"></div>
+      </div>
+      <div class="logo-text">
+        <h1>PearlAura</h1>
+
+      </div>
+    </div>
+    <div class="shine"></div>
+    </div>
+
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="search-cart">
+      <input type="text" placeholder="Search jewellery">
+      <div class="cart">🛍️</div>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Luxury Pearl Jewellery</h1>
+      <p>Grace that never fades</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-wrapper">
+      <div class="about-text">
+        <h2>About PearlAura</h2>
+        <p>
+          PearlAura is a luxury pearl jewellery brand inspired by timeless elegance.
+          Our moti jewellery is handcrafted to celebrate purity, grace, and tradition
+          with a modern touch.
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="aura.jpg" alt="Pearl Jewellery">
+      </div>
+    </div>
+  </section>
+
+  <section class="cards" id="collection">
+
+
+    <div class="card"><img src="first.jpg">
+      <div class="card-content">
+        <h3>Pearl Necklace</h3>
+        <div class="price">₹8,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="second.jpg">
+      <div class="card-content">
+        <h3>Pearl Earrings</h3>
+        <div class="price">₹3,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="third.jpg">
+      <div class="card-content">
+        <h3>Bridal Pearl Set</h3>
+        <div class="price">₹15,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="fourth.jpg">
+      <div class="card-content">
+        <h3>Pearl Bracelet</h3>
+        <div class="price">₹4,499</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="fifth.jpg">
+      <div class="card-content">
+        <h3>Layered Pearls</h3>
+        <div class="price">₹9,499</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="six.jpg">
+      <div class="card-content">
+        <h3>Pearl Ring</h3>
+        <div class="price">₹2,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="seven.jpg">
+      <div class="card-content">
+        <h3>Classic Pearl Studs</h3>
+        <div class="price">₹2,499</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="eight.jpg">
+      <div class="card-content">
+        <h3>Royal Pearl Set</h3>
+        <div class="price">₹18,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="nine.jpg">
+      <div class="card-content">
+        <h3>Pearl Choker</h3>
+        <div class="price">₹6,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="ten.jpg">
+      <div class="card-content">
+        <h3>Pearl Pendant</h3>
+        <div class="price">₹3,499</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="eleven.jpg">
+      <div class="card-content">
+        <h3>Pearl Anklet</h3>
+        <div class="price">₹2,199</div><button>Add to Cart</button>
+      </div>
+    </div>
+    <div class="card"><img src="tewel.jpg">
+      <div class="card-content">
+        <h3>Designer Pearl Set</h3>
+        <div class="price">₹21,999</div><button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your Message"></textarea>
+      <button>Add Message</button>
+    </form>
+  </section>
+
+
+  <section class="payment" id="payment">
+    <h2>Secure Payment</h2>
+    <button id="payBtn">Proceed to Payment</button>
+  </section>
+
+
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-card">
+      <h3>Payment Successful 🎉</h3>
+      <p>Your pearl jewellery order has been placed successfully.</p>
+      <button onclick="closePayment()">Close</button>
+    </div>
+  </div>
+
+  <footer>© 2026 PearlAura | Luxury Pearl Jewellery</footer>
+
+  <script>
+    const payBtn = document.getElementById('payBtn');
+    const modal = document.getElementById('paymentModal');
+
+    payBtn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+
+    function closePayment() {
+      modal.style.display = 'none';
+    }
+  </script>
+
+</body>
+
+</html>

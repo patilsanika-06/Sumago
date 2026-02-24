@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    <script src='main.js'></script>
+    <style>
+    .box{
+      width: 100px;
+      height: 100px;
+      background-color: blue;  
+      animation:changcolor 3s;
+      animation-iteration-count: infinite;
+      animation-direction: reverse;
+    }
+
+ @keyframes changcolor
+    {
+        0%{
+           background-color: aqua; 
+           transform: translateX(0);
+        }
+         
+         50%{
+background-color: green; 
+         }
+       100% {
+background-color: red;
+transform: translateX(200px);
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="box"></div>
+</body>
+</html>

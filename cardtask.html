@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Price Calculator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+    }
+
+    .card {
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px #ccc;
+      border-radius: 10px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    p {
+      margin: 6px 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Price Calculator</h2>
+
+  <input type="number" id="price" placeholder="Product Price">
+  <input type="number" id="qty" placeholder="Quantity">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="total"></p>
+  <p id="discount"></p>
+  <p id="final"></p>
+</div>
+
+<script>
+  function calculate() {
+    let price = parseInt(document.getElementById("price").value);
+    let qty = parseInt(document.getElementById("qty").value);
+
+    let totalAmount = price * qty;
+    let discountAmount = 0;
+
+    if (totalAmount >= 5000) {
+      discountAmount = totalAmount * 0.20;
+    } 
+    else if (totalAmount >= 2000) {
+      discountAmount = totalAmount * 0.10;
+    }
+
+    let finalPrice = totalAmount - discountAmount;
+
+    document.getElementById("total").innerHTML =
+      "Total Amount: ₹" + totalAmount;
+
+    document.getElementById("discount").innerHTML =
+      "Discount: ₹" + discountAmount;
+
+    document.getElementById("final").innerHTML =
+      "Final Price: ₹" + finalPrice;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini ATM System</title>
+</head>
+<body>
+
+<script>
+  var correctPin = 1234;
+  var balance = 5000;
+
+  // PIN input
+  var pin = parseInt(prompt("Enter your ATM PIN:"));
+  
+  if (pin == correctPin) {
+    alert("PIN verified successfully!");
+
+    var choice = parseInt(
+      prompt(
+        "----- ATM MENU -----\n" +
+        "1. Check Balance\n" +
+        "2. Withdraw Money\n" +
+        "3. Deposit Money\n" +
+        "4. Exit\n\n" +
+        "Enter your choice:"
+      )
+    );
+
+    switch (choice) {
+
+
+      case 1:
+
+        alert("Your current balance is: ₹" + balance);
+        break;
+
+      case 2:
+
+        var withdraw = parseInt(prompt("Enter amount to withdraw:"));
+        if (withdraw > 0 && withdraw <= balance) {
+          balance = balance - withdraw;
+          alert("Withdrawal successful! \nRemaining balance: ₹" + balance);
+        } else {
+          alert(" insufficient balance!");
+        }
+        break;
+
+      case 3:
+
+        var deposit = parseInt(prompt("Enter amount to deposit:"));
+        if (deposit > 0) {
+          balance = balance + deposit;
+          alert("Deposit successful!\nUpdated balance: ₹" + balance);
+        } else {
+          alert("Invalid deposit amount!");
+        }
+        break;
+
+      case 4:
+      
+        alert("Thank you for using the ATM!");
+        break;
+
+      default:
+        alert("Invalid choice!");
+    }
+
+  } else {
+    alert("Incorrect PIN! Access denied.");
+  }
+</script>
+</body>
+</html>

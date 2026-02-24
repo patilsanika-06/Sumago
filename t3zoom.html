@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Image Zoom on Hover</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+
+.image-box {
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.image-box img {
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+
+ 
+  transition: transform 0.4s ease;
+}
+
+
+.image-box:hover img {
+  transform: scale(1.15);
+}
+</style>
+
+</head>
+<body>
+
+<h2>Image Gallery Zoom on </h2>
+
+<div class="gallery">
+  <div class="image-box">
+    <img src="xyz.jpg" alt="Gallery Image">
+  </div>
+  <div class="image-box">
+    <img src="xyz.jpg" alt="Gallery Image">
+  </div>
+  <div class="image-box">
+    <img src=
